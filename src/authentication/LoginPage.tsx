@@ -32,10 +32,10 @@ const Login = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-black p-6 font-light">
       <div className="mb-12 text-center w-full max-w-sm">
-        <h1 className="text-white text-3xl tracking-widest uppercase mb-4">
-          Workspace
+        <h1 className="text-white text-2xl tracking-widest uppercase mb-4">
+          Welcome to our service
         </h1>
-        <p className="text-gray-500 text-sm tracking-widest uppercase">System Access</p>
+        <p className="text-gray-500 text-sm tracking-widest uppercase">Login to your account</p>
       </div>
 
       <form
