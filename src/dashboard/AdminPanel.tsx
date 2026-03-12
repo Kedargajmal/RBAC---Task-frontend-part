@@ -1,5 +1,4 @@
 import { useEmployees } from "../hooks/useEmployees";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createEmployee, deleteEmployee, updateEmployee } from "../api/employeeService";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
@@ -8,8 +7,7 @@ import Header from "../components/Navbar";
 import Cookies from "js-cookie";
 
 const AdminDashboard = () => {
-  const queryClient = useQueryClient();
-  const { data: employees } = useEmployees();
+  const { employees, reload } = useEmployees();
 
   const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null);
 
@@ -30,39 +28,21 @@ const AdminDashboard = () => {
     });
   };
 
-  const createMutation = useMutation({
-    mutationFn: createEmployee,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["employees"] });
-      clearForm();
-    },
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: updateEmployee,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["employees"] });
-      clearForm();
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: deleteEmployee,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["employees"] });
-    },
-  });
-
-  const onSubmit = (data: EmployeeRequest) => {
-    if (editingEmployee !== null) 
-    {
-      updateMutation.mutate({ id: editingEmployee.id, data });
-    } 
-    else 
-    {
-      createMutation.mutate(data);
-    }
+  const handleDelete = async (id: number) => {
+    await deleteEmployee(id);
+    reload();
   };
+
+  const onSubmit = async (data: EmployeeRequest) => {
+  if (editingEmployee !== null) {
+    await updateEmployee({ id: editingEmployee.id, data });
+  } else {
+    await createEmployee(data);
+  }
+
+  reload();
+  clearForm();
+ };
 
   const handleEdit = (employee: Employee) => {
     setEditingEmployee(employee);
@@ -172,7 +152,7 @@ const AdminDashboard = () => {
                       </button>
 
                       <button
-                        onClick={() => deleteMutation.mutate(employee.id)}
+                        onClick={() => handleDelete(employee.id)}
                         className="text-gray-500 hover:text-white uppercase text-sm tracking-widest transition-colors"
                       >
                         Remove
@@ -210,7 +190,7 @@ const AdminDashboard = () => {
                               Edit
                             </button>
                             <button
-                              onClick={() => deleteMutation.mutate(employee.id)}
+                              onClick={() => handleDelete(employee.id)}
                               className="text-gray-600 hover:text-white text-xs uppercase tracking-widest transition-colors"
                             >
                               Remove

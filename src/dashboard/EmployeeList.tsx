@@ -3,7 +3,7 @@ import Header from "../components/Navbar";
 import Cookies from "js-cookie";
 
 const Employees = () => {
-  const { data: employees, isLoading, isError } = useEmployees();
+  const { employees, isLoading, isError } = useEmployees();
 
   if (isLoading) 
   {
@@ -20,7 +20,6 @@ const Employees = () => {
     return <p className="text-center mt-10 text-red-500">No employees found</p>
   }
 
-  // const role = localStorage.getItem("role");
   const role = Cookies.get("role");
 
 
