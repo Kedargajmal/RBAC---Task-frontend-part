@@ -9,4 +9,4 @@ export const registerUser = async (data: RegisterRequest) => {
 export const loginUser = async (data: LoginRequest): Promise<AuthResponse> => {
   const response = await api.post("/auth/login", data);
   return response.data;
-};
+}; 

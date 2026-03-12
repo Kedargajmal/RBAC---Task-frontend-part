@@ -17,7 +17,7 @@ const Register = () => {
       await registerUser(data);
       alert("Registration successful");
       navigate("/");
-    } catch (error) {
+    } catch {
       alert("Registration failed");
     }
   };
@@ -77,8 +77,8 @@ const Register = () => {
             className="w-full py-4 bg-black text-gray-400 border-b border-gray-800 focus:outline-none focus:border-white transition-colors rounded-none text-lg appearance-none uppercase tracking-widest text-sm"
             {...register("role", { required: true })}
           >
-            <option value="USER">Standard User</option>
-            <option value="ADMIN">Administrator</option>
+            <option value="USER">User</option>
+            <option value="ADMIN">Admin</option>
           </select>
         </div>
 

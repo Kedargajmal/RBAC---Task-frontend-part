@@ -1,18 +1,27 @@
 import { useEmployees } from "../hooks/useEmployees";
 import Header from "../components/Navbar";
+import Cookies from "js-cookie";
 
 const Employees = () => {
   const { data: employees, isLoading, isError } = useEmployees();
 
-  if (isLoading) {
+  if (isLoading) 
+  {
     return <p className="text-center mt-10">Loading employees...</p>;
   }
 
-  if (isError) {
+  if (isError) 
+  {
     return <p className="text-center mt-10 text-red-500">Error loading employees</p>;
   }
 
-  const role = localStorage.getItem("role");
+  if (!employees?.length) 
+  {
+    return <p className="text-center mt-10 text-red-500">No employees found</p>
+  }
+
+  // const role = localStorage.getItem("role");
+  const role = Cookies.get("role");
 
 
   return (

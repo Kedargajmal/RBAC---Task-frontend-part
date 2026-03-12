@@ -2,29 +2,39 @@ import { useForm } from "react-hook-form";
 import { useNavigate, Link } from "react-router-dom";
 import { loginUser } from "../auth/authService";
 import type { LoginRequest } from "../models/authTypes";
+import Cookies from "js-cookie";
 
 const Login = () => {
   const navigate = useNavigate();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<LoginRequest>();
+const {
+  register,
+  handleSubmit,
+  formState: { errors, isSubmitting },
+} = useForm<LoginRequest>();
 
   const onSubmit = async (data: LoginRequest) => {
-    try {
+    try 
+    {
       const response = await loginUser(data);
 
-      localStorage.setItem("token", response.token);
-      localStorage.setItem("role", response.role);
+      // localStorage.setItem("token", response.token);
+      // localStorage.setItem("role", response.role);
 
-      if (response.role === "ADMIN") {
+      Cookies.set("token", response.token, { expires: 1 });
+      Cookies.set("role", response.role, { expires: 1 });
+
+      if (response.role === "ADMIN") 
+      {
         navigate("/admin");
-      } else {
+      }
+      else 
+      {
         navigate("/employees");
       }
-    } catch (error) {
+    } 
+    catch 
+    {
       alert("Invalid email or password");
     }
   };
@@ -78,7 +88,11 @@ const Login = () => {
         </button>
 
         <p className="text-center mt-8 text-gray-500 text-xs tracking-widest uppercase">
-          No account? <Link to="/register" className="text-white hover:text-gray-300 transition-colors ml-2">Register</Link>
+          No account? 
+          <Link to="/register" 
+          className="text-white hover:text-gray-300 transition-colors ml-2">
+            Register
+          </Link>
         </p>
       </form>
     </div>

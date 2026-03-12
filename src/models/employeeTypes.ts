@@ -9,4 +9,4 @@ export interface EmployeeRequest {
   name: string;
   salary: number;
   department: string;
-}
+} 

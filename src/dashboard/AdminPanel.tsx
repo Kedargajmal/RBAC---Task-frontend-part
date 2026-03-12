@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import type { EmployeeRequest, Employee } from "../models/employeeTypes";
 import Header from "../components/Navbar";
+import Cookies from "js-cookie";
 
 const AdminDashboard = () => {
   const queryClient = useQueryClient();
@@ -53,9 +54,12 @@ const AdminDashboard = () => {
   });
 
   const onSubmit = (data: EmployeeRequest) => {
-    if (editingEmployee !== null) {
+    if (editingEmployee !== null) 
+    {
       updateMutation.mutate({ id: editingEmployee.id, data });
-    } else {
+    } 
+    else 
+    {
       createMutation.mutate(data);
     }
   };
@@ -69,7 +73,8 @@ const AdminDashboard = () => {
     });
   };
 
-  const role = localStorage.getItem("role");
+  // const role = localStorage.getItem("role");
+  const role = Cookies.get("role");
 
 
   return (

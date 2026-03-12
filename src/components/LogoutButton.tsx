@@ -1,11 +1,15 @@
 import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 
 const LogoutButton = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
+    // localStorage.removeItem("token");
+    // localStorage.removeItem("role");
+
+    Cookies.remove("token");
+    Cookies.remove("role");
     navigate("/");
   };
 
