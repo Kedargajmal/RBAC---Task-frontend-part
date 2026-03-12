@@ -18,9 +18,6 @@ const {
     {
       const response = await loginUser(data);
 
-      // localStorage.setItem("token", response.token);
-      // localStorage.setItem("role", response.role);
-
       Cookies.set("token", response.token, { expires: 1 });
       Cookies.set("role", response.role, { expires: 1 });
 

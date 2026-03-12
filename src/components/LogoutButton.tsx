@@ -5,9 +5,7 @@ const LogoutButton = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    // localStorage.removeItem("token");
-    // localStorage.removeItem("role");
-
+    
     Cookies.remove("token");
     Cookies.remove("role");
     navigate("/");

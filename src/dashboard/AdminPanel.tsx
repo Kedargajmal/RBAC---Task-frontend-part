@@ -73,7 +73,6 @@ const AdminDashboard = () => {
     });
   };
 
-  // const role = localStorage.getItem("role");
   const role = Cookies.get("role");
 
 

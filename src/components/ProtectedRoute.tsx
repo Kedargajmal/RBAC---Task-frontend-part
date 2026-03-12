@@ -4,8 +4,6 @@ import Cookies from "js-cookie";
 interface Props { role?: string; }
 
 const ProtectedRoute = ({ role }: Props) => {
-  // const token = localStorage.getItem("token");
-  //const userRole = localStorage.getItem("role");
 
   const token = Cookies.get("token");
   const userRole = Cookies.get("role");
